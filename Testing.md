@@ -1,3 +1,4 @@
+
 This document describes the key functionalities and behaviors that need to be tested to ensure reliable and usable operation. Each section details specific features and presents a structured approach to testing them.
 
 Our goal is to provide a seamless and intuitive web interface for developers to efficiently build, test, and deploy smart contracts.
@@ -73,6 +74,13 @@ In order to make sure that the projects in Web IDE work correctly it is necessar
 			- [ ] via "Download %projectName%" button
 		- [ ] User can create files and folders
 		- [ ] User can select any file in the project and start writing code in the IDE
+- [ ] Import via URL
+	- [ ] Only GitHub links allowed
+	- [ ] Link format: https://ide.ton.org/?importURL= + LINK to GitHub repo
+	- [ ] When user open the Web IDE with this link, a pop-up window should appear with a suggestion to save the project
+		- [ ] The modal asks for project name, project language
+		- [ ] The save button is active only if the project name field is filled in
+		- [ ] After clicking the button, a project completely identical to the GitHub one is saved
 
 ## Section "Build & Deploy"
 
@@ -118,6 +126,9 @@ Also to verify that the user can build his project and deploy it is necessary to
 			- [ ] Arguments must be locally validated in the Web IDE form before being sent
 			- [ ] Cannot use characters in the uint* field type
 		- [ ] If user change the contract code: add new receiver, getter and redeploy, the form should display the new changes
+		- [ ] Slice types:
+			- [ ] rawSlice
+			- [ ] base64
 
 ## Section "Unit tests"
 
@@ -238,6 +249,15 @@ Detect security issues in TON smart contracts before they reach production.
 	- [ ] Misti settings should be individualized for each project, all fields: detectors, warning level, etc.
 	- [ ] The settings should be automatically saved, after refreshing the Web IDE page the settings should remain the same
 
+## Section "Verifier"
+
+Users can also submit their smart contracts to the TON Verifier -- https://verifier.ton.org/
+
+- [ ] The “Verifier” tab should be visible on the left side of the overall tab list, contain an icon and be clickable
+- [ ] The tab allows the user to submit their contract to Verifier
+- [ ] Tact of the latest version should be supported in Verifier
+	- [ ] If the language version is not yet supported, the user should be warned and the button should not be active
+- [ ] Once a smart contract has been sent to the Verifier - it can be viewed at the contract address on the TON Verifier and should be displayed
 
 
 
