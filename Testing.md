@@ -1,3 +1,7 @@
+This document describes the key functionalities and behaviors that need to be tested to ensure reliable and usable operation. Each section details specific features and presents a structured approach to testing them.
+
+Our goal is to provide a seamless and intuitive web interface for developers to efficiently build, test, and deploy smart contracts.
+
 ## Section Projects
 
 In order to make sure that the projects in Web IDE work correctly it is necessary to validate next behaviours:
