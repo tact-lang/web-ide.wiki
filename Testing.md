@@ -2,7 +2,7 @@ This document describes the key functionalities and behaviors that need to be te
 
 Our goal is to provide a seamless and intuitive web interface for developers to efficiently build, test, and deploy smart contracts.
 
-## Section Projects
+## Section "Projects"
 
 In order to make sure that the projects in Web IDE work correctly it is necessary to validate next behaviours:
 
@@ -203,4 +203,41 @@ Web IDE supports Git
  - [ ] All panels must be collapsible and expandable
  - [ ] Settings should be stored globally (localStorage?)
 	 - [ ] When the page refreshes, they should be loaded between projects
+
+## Section "Misti - Static Analyzer"
+
+Detect security issues in TON smart contracts before they reach production.
+
+- [ ] The “Misti” tab should be visible on the left side of the overall tab list, contain an icon and be clickable
+- [ ] The content of the tab contains the current version of Misti
+- [ ] User can select the contract file in dropdown
+	- [ ] If the file is a single file, it should select automatically when the tab is opened
+- [ ] User can select the minimum level in the dropdown “Minimum Severity Level”
+- [ ] There should also be an “All Detectors” selector
+	- [ ] Turning the switch off makes the "Enabled detectors" dropdown appear
+		- [ ] In dropdown, the user can select multiple Misti detectors at once
+		- [ ] In dropdown, the user can find Detector by word part by typing the text in the text boxё
+		- [ ] In dropdown user cannot find and enable unavailable detectors such as: 
+			- [ ] DivideBeforeMultiply
+			- [ ] ReadOnlyVariables
+			- [ ] UnboundLoop
+- [ ] "Contract File" dropdown
+	- [ ] Only files with the extension “.tact” should be located
+	- [ ] When changing the project, the files must be communicated
+	- [ ] When adding / removing files from the project, the list should also be updated
+	- [ ] Mandatory field
+- [ ] "Minimum Severity Level" dropdown
+	- [ ] User can select a single value from the suggested values
+	- [ ] Mandatory field
+- [ ] "Analyze" button
+	- [ ] Available only when all mandatory fields are filled in
+	- [ ] After clicking, the selected file is analyzed
+		- [ ] The information will appear in the log
+		- [ ] The code construct “let id: Int = 1; id = 1; id = id + 1;” should cause an INFO warning to log
+- [ ] Other
+	- [ ] Misti settings should be individualized for each project, all fields: detectors, warning level, etc.
+	- [ ] The settings should be automatically saved, after refreshing the Web IDE page the settings should remain the same
+
+
+
 
