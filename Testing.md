@@ -3,6 +3,44 @@ This document describes the key functionalities and behaviors that need to be te
 
 Our goal is to provide a seamless and intuitive web interface for developers to efficiently build, test, and deploy smart contracts.
 
+## Test Domains
+
+This document describes a process for automatically deploying an application to a test domain using GitHub Actions and Kubernetes. This process applies to branches starting with the prefix td-.
+Available **td-** domains at the moment:
+- td-art
+- td-book
+- td-nature
+
+### Deployment Trigger
+
+The deploy process is started by pushing to one of the following branches:
+- main
+- canary
+- staging
+- Branches starting with the prefix td- (e.g. td-nature, td-book, td-art)
+
+### Domain
+
+Once the test domain is built, it will be available at a special address. Currently, the URL can be taken from the development team, as well as network access to the addresses. 
+
+### Deploy branch to test
+
+To deploy the branch for testing, you can duplicate the code into the td- branch, thus triggering the build.
+
+Make sure that the td branch is free and not currently being tested by anyone else.
+
+1. `git fetch`
+1. `git checkout <target-branch>`
+1. `git checkout -b td-art`
+1. `git push origin td-art`
+
+### Delete test branch
+
+1. `git branch -d td-art`
+2. `git push origin --delete td-art`
+
+You can also remove the branch from the [GitHub interface](https://github.com/tact-lang/web-ide/branches)
+
 ## Section "Projects"
 
 In order to make sure that the projects in Web IDE work correctly it is necessary to validate next behaviours:
